@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KrakPro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0b0e11;
+      color: white;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background: #11151c;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      color: #8b5cf6;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .auth {
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 240px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #8b5cf6;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .dashboard {
+      display: none;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #151a21;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .balance {
+      font-size: 26px;
+      margin-top: 10px;
+    }
+
+    .small {
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .disabled {
+      background: gray;
+      cursor: not-allowed;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+
+    td, th {
+      padding: 10px;
+      border-bottom: 1px solid #222;
+      text-align: left;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 100px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="logo">KrakPro</div>
+  <div>Dashboard</div>
+</div>
+
+<!-- LOGIN -->
+<div id="auth" class="auth">
+  <h2>Sign In</h2>
+  <input id="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- LOADING -->
+<div id="loading" class="loading">
+  Connecting to secure server...
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Portfolio Value</h3>
+      <div class="balance">$50,000.00</div>
+      <p class="small">Demo account</p>
+    </div>
+
+    <div class="card">
+      <h3>BTC</h3>
+      <div class="balance">$50,000.00</div>
+    </div>
+
+    <div class="card">
+      <h3>ETH</h3>
+      <div class="balance">$12,400.00</div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Market Overview</h3>
+    <div style="height:150px; background:#0b0e11; border-radius:5px;"></div>
+    <p class="small">Chart simulation</p>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Recent Transactions</h3>
+    <table>
+      <tr><th>Asset</th><th>Amount</th><th>Status</th></tr>
+      <tr><td>BTC</td><td>$5,000</td><td>Completed</td></tr>
+      <tr><td>ETH</td><td>$1,200</td><td>Completed</td></tr>
+      <tr><td>USDT</td><td>$800</td><td>Pending</td></tr>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Actions</h3>
+    <button class="disabled" disabled>Send</button>
+    <p class="small">Withdrawals disabled on demo accounts</p>
+  </div>
+
+</div>
+
+<script>
+function login() {
+  const email = document.getElementById("email").value;
+
+  if(email === "") {
+    alert("Enter email");
+    return;
+  }
+
+  document.getElementById("auth").style.display = "none";
+  document.getElementById("loading").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("dashboard").innerHTML += "<p style='text-align:center;color:#aaa;margin-top:20px;'>Logged in as " + email + "</p>";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
